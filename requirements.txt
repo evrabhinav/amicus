@@ -1,0 +1,25 @@
+# Parsing the source PDFs.
+# Both are needed and they are not interchangeable: the India document is a
+# single column with marginal notes, so it needs pdfplumber's word coordinates
+# and font sizes. The US document is two columns, and pdfplumber interleaves
+# them ("Amendment VI. Amendment XII." on one line) while pypdf reads them in
+# the correct order.
+pdfplumber>=0.11
+pypdf>=6.0
+
+# Embeddings and the optional cross-encoder reranker.
+sentence-transformers>=5.0
+
+# Vector store (HNSW index, cosine space).
+chromadb>=1.5
+
+# LLM.
+google-genai>=1.6
+
+# Web interface.
+streamlit>=1.40
+
+# NOT a dependency: rank_bm25.
+# Hybrid BM25 + dense search was implemented and measured on the 60-question
+# evaluation set. It scored 0.925 against 0.975 for dense retrieval alone, so it
+# was removed. See the README.

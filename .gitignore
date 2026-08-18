@@ -1,0 +1,26 @@
+# Secrets --------------------------------------------------------------------
+# The API key is read from the GEMINI_API_KEY environment variable and is never
+# written to a file. These entries exist so that stays true by accident as well
+# as by design.
+.env
+*.env
+.streamlit/secrets.toml
+
+# Rebuildable artefacts -------------------------------------------------------
+# The vector store is derived from data/*.json by ingest/build_index.py. It is
+# binary, it is large, and it changes on every rebuild, so it is regenerated
+# rather than tracked.
+data/chroma/
+
+# Python ----------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# OS / editor -----------------------------------------------------------------
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
