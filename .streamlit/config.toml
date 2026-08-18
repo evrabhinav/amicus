@@ -1,0 +1,18 @@
+# Pinning the theme rather than styling around it. Without this, Streamlit picks
+# up the viewer's OS dark-mode preference and renders label text near-white on
+# the near-white paper background, so the jurisdiction options showed as three
+# bare dots. It also supplies its own red primaryColor, which has no place in a
+# black-grey-white legal palette.
+[theme]
+base = "light"
+primaryColor = "#14161a"            # ink; used for the selected radio
+backgroundColor = "#fbfaf8"         # paper
+secondaryBackgroundColor = "#f2efe9"
+textColor = "#14161a"
+font = "serif"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false
